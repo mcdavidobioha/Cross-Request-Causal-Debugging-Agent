@@ -1,0 +1,38 @@
+{
+  "token_early_expiry": {
+    "first_visible_failure_label": "profile",
+    "root_cause_label": "login",
+    "first_visible_failure": "profile (401 token_expired_or_invalid)",
+    "root_cause": "The access token issued by /login had an unexpectedly short TTL (2s vs the normal 300s). By the time /profile used it, it had already expired. The 409 on /data and 400 on /checkout are downstream cascades of this, not independent bugs.",
+    "difficulty": "easy - failure is on the very next request after the cause"
+  },
+  "cookie_dropped": {
+    "first_visible_failure_label": "refresh_2",
+    "root_cause_label": "refresh_1",
+    "first_visible_failure": "refresh_2 (401 invalid_session)",
+    "root_cause": "refresh_1 rotated the session server-side (issuing a new session_id) but never sent the new session cookie back to the client. The client kept sending the old, now-invalidated session_id on refresh_2, which was rejected. Note: checkout still returned 200 here because the pre-refresh token was still valid -- the bug is real but its user-facing impact is delayed/silent.",
+    "difficulty": "medium - two hops between cause and symptom, and the flow doesn't visibly break end-to-end"
+  },
+  "race_condition": {
+    "first_visible_failure_label": "data",
+    "root_cause_label": "profile",
+    "first_visible_failure": "data (409 profile_version_mismatch)",
+    "root_cause": "A concurrent background process (not any request in this flow) mutated profile_version between the /profile call and the /data call. The version the client read at /profile was already stale by the time /data checked it. This is NOT caused by any single request in the trace -- it requires noticing the version changed between two points in time.",
+    "difficulty": "hard - the cause isn't a 'bad' request at all, it's a timing gap between two otherwise-correct requests"
+  },
+  "header_stripped": {
+    "first_visible_failure_label": "checkout",
+    "root_cause_label": "checkout",
+    "first_visible_failure": "checkout (400 missing_client_context)",
+    "root_cause": "The context value obtained from /data was present in the client's outgoing request but arrived empty server-side -- consistent with a middleware/proxy stripping the custom header specifically on the path to /checkout.",
+    "difficulty": "medium - cause and symptom are the same request, but distinguishing 'client didn't send it' vs 'something stripped it in transit' requires comparing the outgoing request to what the server received"
+  },
+  "hard_case": {
+    "first_visible_failure_label": "checkout",
+    "root_cause_label": "login",
+    "first_visible_failure": "checkout (401 session_stale_reauth_required)",
+    "root_cause": "The session created at /login was backdated (simulating auth-server clock skew), making it appear ~250s old immediately. This had ZERO visible effect on login, profile, refresh_1, refresh_2, or data -- all returned 200. The session's absolute age (tracked across all the refresh rotations) only crossed the staleness policy threshold at the final /checkout call, 5 requests later.",
+    "difficulty": "hard - this is the case that should separate a real causal-tracing agent from one that just looks at the failing request or the nearest prior request"
+  }
+}
+

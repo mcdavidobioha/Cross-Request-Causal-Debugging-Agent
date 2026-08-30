@@ -1,0 +1,15 @@
+# Environment / credentials
+.env
+.env.example
+
+# Build output
+server/dist
+server/node_modules
+
+# Results
+baseline_results/
+agent_results/
+
+# OS / editor
+.DS_Store
+.vscode/

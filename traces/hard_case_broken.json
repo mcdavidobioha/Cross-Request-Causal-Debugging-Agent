@@ -1,0 +1,174 @@
+[
+  {
+    "label": "login",
+    "method": "POST",
+    "url": "/login",
+    "request_headers": {
+      "X-Bug-Scenario": "hard_case"
+    },
+    "request_body": null,
+    "sent_at": 1788051037.8206458,
+    "received_at": 1788051037.8232179,
+    "status": 200,
+    "response_headers": {
+      "Content-Type": "application/json",
+      "X-Server-Time": "1788051037.822",
+      "Set-Cookie": "session_id=50b15ea5-d993-4f15-bfe4-c77ab9cc2fc6; Path=/; HttpOnly",
+      "Date": "Sun, 30 Aug 2026 00:50:37 GMT",
+      "Connection": "keep-alive",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+    },
+    "response_body": {
+      "token": "331fd374-1edc-4744-8552-e0168c0abe93",
+      "expires_in": 300
+    },
+    "cookies_after": {
+      "session_id": "50b15ea5-d993-4f15-bfe4-c77ab9cc2fc6"
+    }
+  },
+  {
+    "label": "profile",
+    "method": "GET",
+    "url": "/profile",
+    "request_headers": {
+      "Authorization": "Bearer 331fd374-1edc-4744-8552-e0168c0abe93",
+      "X-Bug-Scenario": "hard_case"
+    },
+    "request_body": null,
+    "sent_at": 1788051037.823266,
+    "received_at": 1788051037.825265,
+    "status": 200,
+    "response_headers": {
+      "Content-Type": "application/json",
+      "X-Server-Time": "1788051037.824",
+      "Date": "Sun, 30 Aug 2026 00:50:37 GMT",
+      "Connection": "keep-alive",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+    },
+    "response_body": {
+      "name": "Ada Lovelace",
+      "profile_version": 4
+    },
+    "cookies_after": {
+      "session_id": "50b15ea5-d993-4f15-bfe4-c77ab9cc2fc6"
+    }
+  },
+  {
+    "label": "refresh_1",
+    "method": "POST",
+    "url": "/session/refresh",
+    "request_headers": {
+      "X-Bug-Scenario": "hard_case"
+    },
+    "request_body": null,
+    "sent_at": 1788051037.825321,
+    "received_at": 1788051037.828019,
+    "status": 200,
+    "response_headers": {
+      "Content-Type": "application/json",
+      "X-Server-Time": "1788051037.826",
+      "Set-Cookie": "session_id=42dacad5-e195-4dbe-a27d-02d0c259ef12; Path=/; HttpOnly",
+      "Date": "Sun, 30 Aug 2026 00:50:37 GMT",
+      "Connection": "keep-alive",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+    },
+    "response_body": {
+      "token": "7583faac-8378-40c4-a7d4-d824f03b70ef",
+      "expires_in": 300
+    },
+    "cookies_after": {
+      "session_id": "42dacad5-e195-4dbe-a27d-02d0c259ef12"
+    }
+  },
+  {
+    "label": "data",
+    "method": "GET",
+    "url": "/data",
+    "request_headers": {
+      "Authorization": "Bearer 7583faac-8378-40c4-a7d4-d824f03b70ef",
+      "X-Bug-Scenario": "hard_case"
+    },
+    "request_body": null,
+    "sent_at": 1788051037.8280761,
+    "received_at": 1788051037.830631,
+    "status": 200,
+    "response_headers": {
+      "Content-Type": "application/json",
+      "X-Server-Time": "1788051037.829",
+      "Date": "Sun, 30 Aug 2026 00:50:37 GMT",
+      "Connection": "keep-alive",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+    },
+    "response_body": {
+      "items": [
+        "a",
+        "b",
+        "c"
+      ],
+      "context": "5e0971fc-e14a-4001-8b89-cf2a893a980b"
+    },
+    "cookies_after": {
+      "session_id": "42dacad5-e195-4dbe-a27d-02d0c259ef12"
+    }
+  },
+  {
+    "label": "refresh_2",
+    "method": "POST",
+    "url": "/session/refresh",
+    "request_headers": {
+      "X-Bug-Scenario": "hard_case"
+    },
+    "request_body": null,
+    "sent_at": 1788051037.830734,
+    "received_at": 1788051037.833316,
+    "status": 200,
+    "response_headers": {
+      "Content-Type": "application/json",
+      "X-Server-Time": "1788051037.832",
+      "Set-Cookie": "session_id=7ed007f5-5444-4d2e-87d2-92e625f07ef7; Path=/; HttpOnly",
+      "Date": "Sun, 30 Aug 2026 00:50:37 GMT",
+      "Connection": "keep-alive",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+    },
+    "response_body": {
+      "token": "848c42f3-53da-4383-bb64-cb9090bd3892",
+      "expires_in": 300
+    },
+    "cookies_after": {
+      "session_id": "7ed007f5-5444-4d2e-87d2-92e625f07ef7"
+    }
+  },
+  {
+    "label": "checkout",
+    "method": "POST",
+    "url": "/checkout",
+    "request_headers": {
+      "Authorization": "Bearer 848c42f3-53da-4383-bb64-cb9090bd3892",
+      "X-Client-Context": "5e0971fc-e14a-4001-8b89-cf2a893a980b",
+      "X-Bug-Scenario": "hard_case"
+    },
+    "request_body": null,
+    "sent_at": 1788051037.8333702,
+    "received_at": 1788051037.8361092,
+    "status": 401,
+    "response_headers": {
+      "Content-Type": "application/json",
+      "X-Server-Time": "1788051037.835",
+      "Date": "Sun, 30 Aug 2026 00:50:37 GMT",
+      "Connection": "keep-alive",
+      "Keep-Alive": "timeout=5",
+      "Transfer-Encoding": "chunked"
+    },
+    "response_body": {
+      "error": "session_stale_reauth_required"
+    },
+    "cookies_after": {
+      "session_id": "7ed007f5-5444-4d2e-87d2-92e625f07ef7"
+    }
+  }
+]
