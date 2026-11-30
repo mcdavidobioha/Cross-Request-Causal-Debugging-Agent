@@ -1,5 +1,7 @@
 # Cross-Request Causal Debugging Agent
 
+![Capture, analyze, and evaluate workflow for the debugging agent](docs/overview.svg)
+
 **Find why a network request actually failed — not just where.**
 
 An agent that diagnoses network failures by tracing the causal chain
